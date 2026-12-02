@@ -84,6 +84,9 @@
             ".xlsx"
           ]
         }
+      ],
+      "shell_steps_with_python_zipfile_and_five_member_listing": [
+        25
       ]
     },
     {
