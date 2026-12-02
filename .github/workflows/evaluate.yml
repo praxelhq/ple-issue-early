@@ -12,7 +12,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        include: [{"task": "data-hall-mep-routing", "arm": "control", "sha": "69301666a00797d8e929c43aa650f436450683e3"}, {"task": "data-hall-mep-routing-offset", "arm": "control", "sha": "69301666a00797d8e929c43aa650f436450683e3"}]
+        include: [{"task": "heat-rejection-life-cycle-cost", "arm": "opus", "sha": "b44f8f05c3f8829ae04aabfe425d627dd0c0d4d9"}]
     name: ${{ matrix.arm }} / ${{ matrix.task }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
