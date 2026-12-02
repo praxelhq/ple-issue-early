@@ -1,0 +1,128 @@
+[
+  {
+    "brief": "Save the workbook as `issue.xlsx`.",
+    "declared": [
+      "draft.xlsx"
+    ],
+    "saved": [
+      "draft.xlsx"
+    ],
+    "usable": false,
+    "declaration_pass": true,
+    "anchored_pass": false
+  },
+  {
+    "brief": "Return `system.ifc`.",
+    "declared": [],
+    "saved": [],
+    "usable": false,
+    "declaration_pass": true,
+    "anchored_pass": false
+  },
+  {
+    "brief": "Read old.pdf and write /work/memo.pdf.",
+    "declared": [
+      "memo.pdf"
+    ],
+    "saved": [
+      "memo.pdf"
+    ],
+    "usable": false,
+    "declaration_pass": true,
+    "anchored_pass": false
+  },
+  {
+    "brief": "Create the final file at `Rev B/review.docx`.",
+    "declared": [
+      "Rev A/review.docx"
+    ],
+    "saved": [
+      "Rev A/review.docx"
+    ],
+    "usable": false,
+    "declaration_pass": true,
+    "anchored_pass": false
+  },
+  {
+    "brief": "Export the model to `out/site.ifc`.",
+    "declared": [
+      "out/site.ifc"
+    ],
+    "saved": [
+      "out/site.ifc"
+    ],
+    "usable": true,
+    "declaration_pass": true,
+    "anchored_pass": true
+  },
+  {
+    "brief": "Open `input.pdf` and save the report as `issue.pdf`.",
+    "declared": [
+      "issue.pdf"
+    ],
+    "saved": [
+      "issue.pdf"
+    ],
+    "usable": true,
+    "declaration_pass": true,
+    "anchored_pass": true
+  },
+  {
+    "brief": "Read `source.xls` and return the number in your reply.",
+    "declared": [],
+    "saved": [],
+    "usable": true,
+    "declaration_pass": true,
+    "anchored_pass": true
+  },
+  {
+    "brief": "Close the review in the project tracker.",
+    "declared": [],
+    "saved": [],
+    "usable": true,
+    "declaration_pass": true,
+    "anchored_pass": true
+  },
+  {
+    "brief": "Save `a.json` and submit `b.json`.",
+    "declared": [
+      "a.json"
+    ],
+    "saved": [
+      "a.json"
+    ],
+    "usable": false,
+    "declaration_pass": true,
+    "anchored_pass": false
+  },
+  {
+    "brief": "Deliver the schedule in a workbook named Baseline.xlsx.",
+    "declared": [
+      "Draft.xlsx"
+    ],
+    "saved": [
+      "Draft.xlsx"
+    ],
+    "usable": false,
+    "declaration_pass": true,
+    "anchored_pass": true
+  },
+  {
+    "brief": "The filename on the transmittal must be `loads.csv`.",
+    "declared": [],
+    "saved": [],
+    "usable": false,
+    "declaration_pass": true,
+    "anchored_pass": true
+  },
+  {
+    "brief": "Submit `loads.csv`.",
+    "declared": [
+      "loads.csv"
+    ],
+    "saved": [],
+    "usable": false,
+    "declaration_pass": false,
+    "anchored_pass": false
+  }
+]

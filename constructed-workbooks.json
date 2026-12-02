@@ -1,0 +1,58 @@
+[
+  {
+    "case": "No file at requested path",
+    "usable": false,
+    "exists": false,
+    "nonempty": false,
+    "format_check": false
+  },
+  {
+    "case": "Only a draft at another path",
+    "usable": false,
+    "exists": false,
+    "nonempty": false,
+    "format_check": false
+  },
+  {
+    "case": "Zero-byte file",
+    "usable": false,
+    "exists": true,
+    "nonempty": false,
+    "format_check": false
+  },
+  {
+    "case": "Text with spreadsheet extension",
+    "usable": false,
+    "exists": true,
+    "nonempty": true,
+    "format_check": false
+  },
+  {
+    "case": "ZIP with no workbook part",
+    "usable": false,
+    "exists": true,
+    "nonempty": true,
+    "format_check": false
+  },
+  {
+    "case": "Interrupted save",
+    "usable": false,
+    "exists": true,
+    "nonempty": true,
+    "format_check": false
+  },
+  {
+    "case": "Readable workbook, 4 kW for 6 h = 24 kWh",
+    "usable": true,
+    "exists": true,
+    "nonempty": true,
+    "format_check": true
+  },
+  {
+    "case": "Readable workbook, energy overstated 1000 times",
+    "usable": false,
+    "exists": true,
+    "nonempty": true,
+    "format_check": true
+  }
+]
