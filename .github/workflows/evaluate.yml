@@ -1,22 +1,31 @@
-name: Verify submitted PLE commit
+name: PLE development evaluation
 on:
   push:
     branches: [bench-runs]
 permissions:
   contents: read
 jobs:
-  verify:
+  measure:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include: [{"task": "pre-application-capacity-response", "arm": "opus", "sha": "b44f8f05c3f8829ae04aabfe425d627dd0c0d4d9"}]
+    name: ${{ matrix.arm }} / ${{ matrix.task }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - name: Run both official competition checks
+      - name: Run the official kit and return the private receipt
         env:
-          HARNESS_SHA: 67428a3dbd396ad1aecbcd019e3c7884689f4a11
+          TASK: ${{ matrix.task }}
+          ARM: ${{ matrix.arm }}
+          HARNESS_SHA: ${{ matrix.sha }}
           PLE_TRANSPORT: ${{ secrets.PLE_TRANSPORT }}
+          PLE_TICKET: ${{ secrets.PLE_TICKET }}
+          PLE_MODEL_KEY: ${{ secrets.PLE_MODEL_KEY }}
           PLE_ORIGIN: ${{ secrets.PLE_ORIGIN }}
           PLE_PIN: ${{ secrets.PLE_PIN }}
-          PLE_MODEL_KEY: ${{ secrets.PLE_MODEL_KEY }}
-        run: bash verify-commit.sh
+        run: bash run-dev.sh

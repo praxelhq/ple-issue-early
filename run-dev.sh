@@ -9,6 +9,18 @@ mkdir -p "$work/tasks" "$work/packet/diagnostics"
 cd "$work"
 # This job has a fresh GitHub-hosted VM. Free only preinstalled SDKs unused by PLE.
 sudo rm -rf /usr/local/lib/android /usr/share/dotnet /usr/local/.ghcup /opt/ghc /opt/hostedtoolcache/CodeQL
+# Give the large office-app stack disk-backed headroom on this disposable runner.
+if [[ "$TASK" == pre-application-capacity-response ]]; then
+    # These language SDKs and browser bundles are unused by the official Docker build.
+    sudo rm -rf /usr/local/share/powershell /usr/local/share/chromium /usr/local/share/boost /opt/az
+    free_mib=$(df --output=avail -BM / | tail -1 | tr -cd '0-9')
+    if (( free_mib > 36000 )); then
+        sudo fallocate -l 5G /ple-runner.swap
+        sudo chmod 600 /ple-runner.swap
+        sudo mkswap /ple-runner.swap >/dev/null
+        sudo swapon /ple-runner.swap || true
+    fi
+fi
 curl -fsSL --retry 3 https://github.com/jpillora/chisel/releases/download/v1.12.0/chisel_1.12.0_linux_amd64.gz -o transport.gz
 echo "f3f180f1d93aa72cce4e6386f98cc06569a0146fbd65eb4423cf83e6434bcfe6  transport.gz" | sha256sum -c - >/dev/null
 gzip -dc transport.gz > transport && chmod 700 transport
@@ -22,6 +34,17 @@ done
 if ! test -s task.tgz; then echo "Private task transfer failed"; exit 2; fi
 tar -xzf task.tgz -C tasks
 echo "Pinned task received."
+# A tiny request keeps the task tunnel active while Docker builds the office stack.
+# No project inputs or outputs are written to the public job log.
+(
+    while sleep 55; do
+        curl -sS --max-time 8 -o /dev/null -I http://127.0.0.1:41374/ || true
+        echo "Private run active. Disk and memory available (MiB): $(df --output=avail -BM / | tail -1 | tr -cd '0-9') $(awk '/MemAvailable/ {print int($2/1024)}' /proc/meminfo)"
+    done
+) &
+heartbeat_pid=$!
+trap 'kill "$heartbeat_pid" "$transport_pid" 2>/dev/null || true' EXIT
+
 # No secrets or competition data in source repositories, Actions logs, caches, or public artifacts.
 git clone -q https://github.com/google-research/ple.git kit
 git -C kit checkout -q 5cf736f8b6e6f28eea71cae52de0c3bedaa88fa2
