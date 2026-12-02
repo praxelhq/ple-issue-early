@@ -6,13 +6,14 @@ from pathlib import Path
 
 import agent
 import taskbridge
+from outputs import requested_paths
 
 
 GUIDE = """
 Before issuing work, use register_outputs to record the individual files the client
 expects. List final file paths, not input files, scratch files, or directories.
 If the work is entirely in an application or in your reply, use an empty list.
-Update the list when you learn the correct filename. Produce usable work early.
+Add newly discovered outputs as you work. Produce usable work early.
 For each decision that depends on a quantity, identify its governing source and
 unit. For the most consequential one, check an independent physical relation,
 dimension, or source against the value in the issued artifact. For an application
@@ -20,7 +21,7 @@ action, read its state back. Identify unresolved issues plainly in your handoff.
 """
 
 SCHEMA = agent.tool(
-    "register_outputs", "Replace the list of final files requested by the client.",
+    "register_outputs", "Record additional final files requested by the client.",
     ["paths"], paths={"type": "array", "items": {"type": "string"}},
 )
 PROBE = Path(__file__).with_name("handoff.py").read_text()
@@ -32,7 +33,8 @@ class HandoffAgent(agent.Agent):
     def __init__(self, session):
         super().__init__(session)
         self.tools.append(SCHEMA)
-        self.paths = None
+        self.paths = list(dict.fromkeys(self.path(p) for p in requested_paths(session.instruction)))
+        self.registered = False
 
     async def run_tool(self, name, args):
         if name != "register_outputs":
@@ -42,11 +44,12 @@ class HandoffAgent(agent.Agent):
                 not all(isinstance(p, str) and p.strip() and len(p) <= 2048
                         and "\x00" not in p for p in paths)):
             return "Provide an array of individual output filenames (up to 128)."
-        self.paths = list(dict.fromkeys(self.path(p) for p in paths))
+        self.paths = list(dict.fromkeys([*self.paths, *(self.path(p) for p in paths)]))
+        self.registered = True
         return f"Registered {len(self.paths)} output files."
 
     async def handoff_problem(self):
-        if self.paths is None:
+        if not self.registered and not self.paths:
             return "Record the requested file paths with register_outputs first."
         if not self.paths:
             return ""
@@ -62,6 +65,14 @@ class HandoffAgent(agent.Agent):
             return "The independent read-back was unavailable. Inspect the outputs yourself."
         return ("The output check found " + json.dumps(failures, ensure_ascii=False)
                 if failures else "")
+
+    async def finish(self, why):
+        left = self.session.time_left()
+        if self.paths and (left is None or left > 8):
+            problem = await self.handoff_problem()
+            if problem:
+                why += " Your final summary should identify these unverified outputs. " + problem
+        return await super().finish(why)
 
 
 async def solve(session):

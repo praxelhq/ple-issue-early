@@ -1,4 +1,7 @@
 name: handoff-check
-model_api: google-cloud/gemini-4-neon
+model_api: google-cloud/claude-opus-5-5
 install: bash {src}/install.sh
 serve: env PYTHONPATH=/opt/harness/deps python3 {src}/serve.py
+env:
+  REASONING_EFFORT: "medium"
+  MAX_OUTPUT_TOKENS: "8192"

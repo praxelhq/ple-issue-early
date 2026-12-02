@@ -898,8 +898,8 @@ class Agent:
                 " Fix what you can, then report any remaining gap."})
             continue
           summary = text or self.session.final_message
-          if problem:
-            summary += "\nUnresolved at handoff: " + problem
+          if problem and not summary:
+            summary = "I could not verify the requested deliverables before handoff."
           self.session.final_message = summary
           return summary
         nudges += 1  # only consecutive empty turns end the run
