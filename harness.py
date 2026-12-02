@@ -1,0 +1,68 @@
+"""Attach a declared delivery list and an independent read-back to the PLE sample."""
+
+import json
+import shlex
+from pathlib import Path
+
+import agent
+import taskbridge
+
+
+GUIDE = """
+Before issuing work, use register_outputs to record the individual files the client
+expects. List final file paths, not input files, scratch files, or directories.
+If the work is entirely in an application or in your reply, use an empty list.
+Update the list when you learn the correct filename. Produce usable work early.
+For each decision that depends on a quantity, identify its governing source and
+unit. For the most consequential one, check an independent physical relation,
+dimension, or source against the value in the issued artifact. For an application
+action, read its state back. Identify unresolved issues plainly in your handoff.
+"""
+
+SCHEMA = agent.tool(
+    "register_outputs", "Replace the list of final files requested by the client.",
+    ["paths"], paths={"type": "array", "items": {"type": "string"}},
+)
+PROBE = Path(__file__).with_name("handoff.py").read_text()
+
+
+class HandoffAgent(agent.Agent):
+    workflow_guide = GUIDE
+
+    def __init__(self, session):
+        super().__init__(session)
+        self.tools.append(SCHEMA)
+        self.paths = None
+
+    async def run_tool(self, name, args):
+        if name != "register_outputs":
+            return await super().run_tool(name, args)
+        paths = args.get("paths")
+        if (not isinstance(paths, list) or len(paths) > 128 or
+                not all(isinstance(p, str) and p.strip() and len(p) <= 2048
+                        and "\x00" not in p for p in paths)):
+            return "Provide an array of individual output filenames (up to 128)."
+        self.paths = list(dict.fromkeys(self.path(p) for p in paths))
+        return f"Registered {len(self.paths)} output files."
+
+    async def handoff_problem(self):
+        if self.paths is None:
+            return "Record the requested file paths with register_outputs first."
+        if not self.paths:
+            return ""
+        command = shlex.join(["python3", "-c", PROBE, *self.paths])
+        left = self.session.time_left()
+        timeout = min(25, max(1, int(left - 2))) if left is not None else 25
+        try:
+            result = await self.session.exec(command, timeout)
+            if result.get("exit_code") != 0:
+                return "The independent read-back did not finish. Check the outputs manually."
+            failures = json.loads(result["output"])
+        except (taskbridge.TaskError, ValueError, KeyError):
+            return "The independent read-back was unavailable. Inspect the outputs yourself."
+        return ("The output check found " + json.dumps(failures, ensure_ascii=False)
+                if failures else "")
+
+
+async def solve(session):
+    return await HandoffAgent(session).run()
