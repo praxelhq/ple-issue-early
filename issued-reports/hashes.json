@@ -6,6 +6,12 @@
     "sha256": "6bcdfa1d972727b5d90945fd05dd7a1c898ad87ccb18eaa3e96371c4b1bb2ec2"
   },
   {
+    "task": "pre-application-capacity-response",
+    "file": "ALN-108_PreApplication_Response.docx",
+    "official_git_blob": "bbcc09e044c6d637a648811e6f1c0aac4f07d5f2",
+    "sha256": "15d2fbf4366d46e4610d6efa5eeb467c44e0d68cf4e402f945774c30252a0ca1"
+  },
+  {
     "task": "backfeed-energization-reply",
     "file": "Halbray_Backfeed_Reply.docx",
     "official_git_blob": "0bf0aea67828554b6f3ab4143b5c2e535d10f2fa",

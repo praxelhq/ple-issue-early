@@ -1,4 +1,4 @@
-67428a3dbd396ad1aecbcd019e3c7884689f4a11
+035327ac4b4d0eff764ee3d1cc0c88dea438528c
 
 On the wind-design task, Sonnet spent 37,958 generated tokens getting as far as a workbook and a drawing. The script that would deliver them sat unexecuted. The grader received no ZIP and awarded zero. Opus, running the same initial harness, delivered one ZIP containing five files and earned 0.219. It had a different problem. The roof moved farther than the design allowed.
 
@@ -26,14 +26,14 @@ I also planted seven faults in workbook handoffs. An existence check caught two,
 
 | Setting | Tasks measured | Mean reward | Matched mean | All 29, missing = 0 | Median generated tokens |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Opus 5.5 | 28/29 | 0.266 | 0.264 | 0.256 | 28,110 |
+| Opus 5.5 | 29/29 | 0.264 | 0.264 | 0.264 | 28,086 |
 | Sonnet 5.5 | 21/29 | 0.205 | 0.205 | 0.148 | 24,774 |
 
-Both rows use the revised harness. No verified Opus grade was available for pre-application-capacity-response. I stopped the Sonnet sweep to reserve the remaining development budget for the target model and final checks. The matched column uses the same 21 tasks for both models. On the paired tasks Opus scored higher 11 times, Sonnet 2 times, and they tied 8 times. Of the Opus wins, 6 used a rubric and 5 used checks alone. Opus 5.5 also judged rubric and hybrid tasks, so judge preference could affect those comparisons. The comparison covers two models in the same Claude family, with one measured trial per setting.
+Both rows use the revised harness. I stopped the Sonnet sweep to reserve the remaining development budget for the target model and final checks. The matched column uses the same 21 tasks for both models. On the paired tasks Opus scored higher 11 times, Sonnet 2 times, and they tied 8 times. Of the Opus wins, 6 used a rubric and 5 used checks alone. Opus 5.5 also judged rubric and hybrid tasks, so judge preference could affect those comparisons. The comparison covers two models in the same Claude family, with one measured trial per setting.
 
 In the paired footing-settlement trials, both models spotted that the original check omitted the settlement that develops as water drains from compressed clay. Both recommended keeping the issue open. Sonnet delivered a memo and scored 0.387 on 20,088 generated tokens. Opus spent 34,695, left its memo-building script unexecuted and scored 0.000. The early-issue reminders still let an agent spend its last turn writing about a file it had never made.
 
-The repository includes 25 of the 28 measured Opus exports. The kit packaged original benchmark records inside 3 application snapshots, so I kept those task exports private (backfeed-energization-reply, permission-to-operate-memo, solar-witness-test-package). Giving every task absent from the repository a zero, the published trials account for a local mean of 0.193 across 29. The study branch includes three separately issued documents and their original file hashes. The organizers grade the committed submission files independently.
+The repository includes 25 of the 29 measured Opus exports. The kit packaged original benchmark records inside 4 application snapshots, so I kept those task exports private (backfeed-energization-reply, permission-to-operate-memo, pre-application-capacity-response, solar-witness-test-package). Giving every task absent from the repository a zero, the published trials account for a local mean of 0.193 across 29. The study branch includes the separately issued document from each of these tasks, with its original file hash. The organizers grade the committed submission files independently. The capacity response scored 0.231 after the kit retried grading the same deliverables. It counts as one solver trial.
 
 The landscape revision earned 0.844. Opus recognized that a county comment number looked like a drawing-sheet number, then identified the sheets and irrigation calculations affected by the change. On the estimate check (0.522), its handoff rebuilt the old bond amount before pricing the correction. Reproducing the old total gives the reviewer a check on the calculation method.
 

@@ -14,6 +14,7 @@ The local scores include these tasks whose full application exports contain orig
 
 - `backfeed-energization-reply`
 - `permission-to-operate-memo`
+- `pre-application-capacity-response`
 - `solar-witness-test-package`
 
 The issued-reports folder contains the solver-authored documents from selected application tasks. The hashes match the original grader export. These reports are research exhibits outside the official submission manifest.
