@@ -1,0 +1,20 @@
+[
+  {
+    "task": "permission-to-operate-memo",
+    "file": "Corwyn_PTO_Memo.docx",
+    "official_git_blob": "f7214cb39080af7fb9ee475d56f795f28fa44473",
+    "sha256": "6bcdfa1d972727b5d90945fd05dd7a1c898ad87ccb18eaa3e96371c4b1bb2ec2"
+  },
+  {
+    "task": "backfeed-energization-reply",
+    "file": "Halbray_Backfeed_Reply.docx",
+    "official_git_blob": "0bf0aea67828554b6f3ab4143b5c2e535d10f2fa",
+    "sha256": "d44f415666ced6cae86d3b747676016081ba646621295712292f6df96e079f90"
+  },
+  {
+    "task": "solar-witness-test-package",
+    "file": "Municipal_Witness_Test_Package.docx",
+    "official_git_blob": "cece85d813b4aafb38ecfba9e009549b11b37282",
+    "sha256": "33f86d96a7d3c02b8a8157bcc3ef32b3233bc41355cfe59e9dbfe691402a350f"
+  }
+]

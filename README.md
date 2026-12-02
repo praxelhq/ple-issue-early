@@ -6,4 +6,14 @@ One row in `measurements.csv` represents the first measured trial for each task,
 
 The initial harness is `b507633c8075b20f297568def57f0babd1133837`. The revised harness is `b44f8f05c3f8829ae04aabfe425d627dd0c0d4d9`. The 16k variant is `845d9da4489de1751ba242b6842ac95bf8547e50`, and the drawing variant is `69301666a00797d8e929c43aa650f436450683e3`. Sonnet uses the same solver with the model endpoint and entry name changed. The two JSON files contain the constructed handoff tests reported in the writeup.
 
+To rerun the constructed checks, run `uv run --with openpyxl python replay_synthetic.py /path/to/harness .` from this branch. The assertions compare the observed outcomes with the published JSON.
+
 The source and official grader-facing artifacts for the Kaggle entry are on the default branch. The code and instructions for running the benchmark are available in the [competition kit](https://github.com/google-research/ple/tree/5cf736f8b6e6f28eea71cae52de0c3bedaa88fa2).
+
+The local scores include these tasks whose full application exports contain original benchmark records. Their exports are withheld from the public repository.
+
+- `backfeed-energization-reply`
+- `permission-to-operate-memo`
+- `solar-witness-test-package`
+
+The issued-reports folder contains the solver-authored documents from selected application tasks. The hashes match the original grader export. These reports are research exhibits outside the official submission manifest.
