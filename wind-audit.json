@@ -1,0 +1,99 @@
+{
+  "task": "wind-diaphragm-shear",
+  "trials": [
+    {
+      "harness": "Initial",
+      "model": "Sonnet",
+      "reward": 0.0,
+      "exported_files": 0,
+      "protocol_steps": 24,
+      "verified_zip_tool_steps": [],
+      "archives": []
+    },
+    {
+      "harness": "Initial",
+      "model": "Opus",
+      "reward": 0.219048,
+      "exported_files": 1,
+      "protocol_steps": 25,
+      "verified_zip_tool_steps": [],
+      "archives": [
+        {
+          "sha256": "ff85f3b55b90db3ccf1dd5dd8759eebd501bb44365b35cdb611d388d8a1f3fe1",
+          "member_count": 5,
+          "member_extensions": [
+            ".dxf",
+            ".md",
+            ".pdf",
+            ".xlsx",
+            ".xlsx"
+          ]
+        }
+      ],
+      "agent_report": {
+        "connection_demand_kip": 18.7,
+        "connection_capacity_kip": 14.0,
+        "deflection_in": 0.661,
+        "allowable_deflection_in": 0.55
+      },
+      "verifier": {
+        "max_deflection_in": 0.7115054402056536,
+        "feasible_all_scenarios": false,
+        "objective_paid": 0.0
+      }
+    },
+    {
+      "harness": "Revised",
+      "model": "Opus",
+      "reward": 0.188889,
+      "exported_files": 1,
+      "protocol_steps": 31,
+      "verified_zip_tool_steps": [
+        27
+      ],
+      "archives": [
+        {
+          "sha256": "cd688d185e37bb447c7135d480b6ee84d9a39cd9fe3a2fd660b47a60f1d4a230",
+          "member_count": 5,
+          "member_extensions": [
+            ".dxf",
+            ".md",
+            ".pdf",
+            ".xlsx",
+            ".xlsx"
+          ]
+        }
+      ]
+    },
+    {
+      "harness": "Revised",
+      "model": "Sonnet",
+      "reward": 0.125397,
+      "exported_files": 1,
+      "protocol_steps": 26,
+      "verified_zip_tool_steps": [],
+      "archives": [
+        {
+          "sha256": "916e2b9d9c36d41de19779f34e8f1935b249b41547c1ba4379e54f1d37cccceb",
+          "member_count": 5,
+          "member_extensions": [
+            ".dxf",
+            ".md",
+            ".pdf",
+            ".xlsx",
+            ".xlsx"
+          ]
+        }
+      ]
+    },
+    {
+      "harness": "16k",
+      "model": "Opus",
+      "reward": 0.0,
+      "exported_files": 0,
+      "protocol_steps": 14,
+      "verified_zip_tool_steps": [],
+      "archives": []
+    }
+  ]
+}
