@@ -7,6 +7,7 @@ from pathlib import Path
 import agent
 import taskbridge
 from outputs import requested_paths
+from drawing import render
 
 
 GUIDE = """
@@ -25,6 +26,9 @@ The working allowance is about 32,000 generated tokens or 60 model turns.
 When an archive is requested, issue the first usable files at its actual path
 with issue_zip. Replace that draft as the work improves. A script that could
 build the final package still leaves the recipient empty-handed until it runs.
+When a source plan or detail is a raster drawing, use view_drawing to see it.
+Read the sheet identifier, scale and governing note before transcribing dimensions.
+Use a crop for small lettering, and keep confirmed values in your working notes.
 """
 
 SCHEMA = agent.tool(
@@ -39,6 +43,9 @@ ZIP_TOOL = agent.tool(
     members={"type": "array", "items": {"type": "object", "required": ["source", "name"],
         "properties": {"source": {"type": "string"}, "name": {"type": "string"}}}},
 )
+VIEW = agent.tool("view_drawing", "View a raster drawing or a crop. The origin is at the top left.",
+    ["path"], path={"type":"string"}, crop={"type":"array","items":{"type":"integer"},
+    "description":"Optional [left, top, right, bottom] in thousandths of the full sheet."})
 
 
 class HandoffAgent(agent.Agent):
@@ -46,7 +53,8 @@ class HandoffAgent(agent.Agent):
 
     def __init__(self, session):
         super().__init__(session)
-        self.tools.extend([SCHEMA, ZIP_TOOL])
+        self.tools.extend([SCHEMA, ZIP_TOOL, VIEW])
+        self.pending_views = []
         self.paths = list(dict.fromkeys(self.path(p) for p in requested_paths(session.instruction)))
         self.registered = False
         self.generated = 0
@@ -63,6 +71,9 @@ class HandoffAgent(agent.Agent):
         await super().record(reply)
 
     async def work_limit(self):
+        if self.pending_views:
+            self.messages.append({"role":"user","content":self.pending_views})
+            self.pending_views = []
         used = max(self.generated / 32000, self.turns / 60)
         if used >= 1:
             if self.closing_turns < 3 and self.paths:
@@ -94,6 +105,19 @@ class HandoffAgent(agent.Agent):
         return min(limit, 1800) if self.closing_turns else limit
 
     async def run_tool(self, name, args):
+        if name == "view_drawing":
+            if len(self.pending_views) >= 8:
+                return "Four views are queued. Read them before requesting another."
+            try:
+                path = self.path(args["path"])
+                encoded, size = render(await self.session.read_file(path),args.get("crop"))
+                self.pending_views.extend([
+                    {"type":"text","text":f"Source drawing {path}, full size {size[0]} by {size[1]} pixels, crop {args.get('crop') or 'full sheet'}."},
+                    {"type":"image_url","image_url":{"url":"data:image/jpeg;base64,"+encoded}},
+                ])
+                return "Drawing view attached to the next turn."
+            except (ValueError, KeyError, TypeError, OSError, taskbridge.TaskError) as exc:
+                return f"Could not read drawing: {exc}"
         if name == "issue_zip":
             try:
                 target = self.path(args["path"])

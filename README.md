@@ -6,6 +6,8 @@ The agent records the requested deliverables and keeps explicit destinations fro
 
 The file check runs in the task environment. It can catch an empty file, a truncated Office archive or a Python syntax error. It will accept a well-formed workbook with a bad formula. For that reason the verification prompt asks for a quantity to be traced back to its governing source. That part depends on the model. Application-only tasks use the provided tools to confirm state.
 
+This study variant adds a raster drawing viewer to the same agent. It can inspect an entire sheet or a crop using the pinned Pillow dependency and the model’s image input.
+
 ## Reproduce
 
 Clone the official evaluation kit next to this repository. Use Docker, obtain dataset access and configure the model endpoint as described in the [competition guide](https://ple-bench.com/competition/guide). From the kit directory, run the following with the path to this repository.
