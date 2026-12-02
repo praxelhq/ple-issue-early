@@ -18,6 +18,10 @@ For each decision that depends on a quantity, identify its governing source and
 unit. For the most consequential one, check an independent physical relation,
 dimension, or source against the value in the issued artifact. For an application
 action, read its state back. Identify unresolved issues plainly in your handoff.
+Start with the latest applicable revision. Locate the constraint that could
+invalidate the design. Build the smallest useful issue first, then spend the
+remaining effort on the decision with the largest consequence if it is wrong.
+The working allowance is about 32,000 generated tokens or 60 model turns.
 """
 
 SCHEMA = agent.tool(
@@ -35,6 +39,32 @@ class HandoffAgent(agent.Agent):
         self.tools.append(SCHEMA)
         self.paths = list(dict.fromkeys(self.path(p) for p in requested_paths(session.instruction)))
         self.registered = False
+        self.generated = 0
+        self.turns = 0
+        self.phase = 0
+
+    async def record(self, reply):
+        self.turns += 1
+        if reply.usage:
+            self.generated += reply.usage.completion_tokens or 0
+        else:
+            self.generated += len(reply.text + json.dumps(reply.calls)) // 4
+        await super().record(reply)
+
+    def work_limit(self):
+        used = max(self.generated / 32000, self.turns / 60)
+        if used >= 1:
+            return "The working allowance is used up."
+        phase = 2 if used >= 0.72 else int(used >= 0.25)
+        if phase > self.phase:
+            self.phase = phase
+            instruction = (
+                "Issue a usable first version now if one does not exist. Mark open decisions."
+                if phase == 1 else
+                "Use the remaining work for verification. Reopen the issued work, trace one governing value to its source, and correct material discrepancies."
+            )
+            self.messages.append({"role": "user", "content": instruction})
+        return ""
 
     async def run_tool(self, name, args):
         if name != "register_outputs":

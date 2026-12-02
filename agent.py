@@ -825,6 +825,9 @@ class Agent:
   async def handoff_problem(self):
     return ""
 
+  def work_limit(self):
+    return ""
+
   async def run(self) -> str:
     """Runs the agent tool-calling loop until the task is complete.
 
@@ -854,6 +857,9 @@ class Agent:
     # head: the text of an answer cut off at the output limit
     nudges, head = 0, ""
     while True:
+      limit = self.work_limit()
+      if limit:
+        return await self.finish(limit)
       left = self.session.time_left()
       if left is not None and left < self.finish_margin:
         return await self.finish("Time is almost up.")
