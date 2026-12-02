@@ -21,7 +21,7 @@ action, read its state back. Identify unresolved issues plainly in your handoff.
 Start with the latest applicable revision. Locate the constraint that could
 invalidate the design. Build the smallest useful issue first, then spend the
 remaining effort on the decision with the largest consequence if it is wrong.
-The working allowance is about 32,000 generated tokens or 60 model turns.
+The working allowance is about 16,000 generated tokens or 60 model turns.
 When an archive is requested, issue the first usable files at its actual path
 with issue_zip. Replace that draft as the work improves. A script that could
 build the final package still leaves the recipient empty-handed until it runs.
@@ -63,7 +63,7 @@ class HandoffAgent(agent.Agent):
         await super().record(reply)
 
     async def work_limit(self):
-        used = max(self.generated / 32000, self.turns / 60)
+        used = max(self.generated / 16000, self.turns / 60)
         if used >= 1:
             if self.closing_turns < 3 and self.paths:
                 problem = await self.handoff_problem()
