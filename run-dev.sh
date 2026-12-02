@@ -31,7 +31,7 @@ python3 -m venv "$work/uv-env"
 "$work/uv-env/bin/pip" -q install uv
 export PATH="$work/uv-env/bin:$HOME/.local/bin:$PATH"
 cd kit
-uv sync --frozen --quiet
+uv sync --quiet
 uv tool install --quiet harbor==0.20.0 --with websockets
 printf "MODEL_PROXY_URL=http://127.0.0.1:41371\nMODEL_PROXY_KEY=%s\n" "$PLE_MODEL_KEY" > "$work/kit.env"
 extra=()

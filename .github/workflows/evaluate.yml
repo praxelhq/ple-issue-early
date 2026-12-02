@@ -12,7 +12,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        include: [{"task": "wind-diaphragm-shear", "arm": "opus", "sha": "b44f8f05c3f8829ae04aabfe425d627dd0c0d4d9"}, {"task": "wind-diaphragm-shear", "arm": "sonnet", "sha": "b44f8f05c3f8829ae04aabfe425d627dd0c0d4d9"}, {"task": "foundation-strategy", "arm": "opus", "sha": "b44f8f05c3f8829ae04aabfe425d627dd0c0d4d9"}, {"task": "data-center-site-model", "arm": "opus", "sha": "b44f8f05c3f8829ae04aabfe425d627dd0c0d4d9"}]
+        include: [{"task": "wind-diaphragm-shear", "arm": "opus", "sha": "b44f8f05c3f8829ae04aabfe425d627dd0c0d4d9"}, {"task": "wind-diaphragm-shear", "arm": "sonnet", "sha": "b44f8f05c3f8829ae04aabfe425d627dd0c0d4d9"}, {"task": "foundation-strategy", "arm": "opus", "sha": "b44f8f05c3f8829ae04aabfe425d627dd0c0d4d9"}, {"task": "data-center-site-model", "arm": "opus", "sha": "b44f8f05c3f8829ae04aabfe425d627dd0c0d4d9"}, {"task": "fire-test-validation-memo", "arm": "opus", "sha": "b44f8f05c3f8829ae04aabfe425d627dd0c0d4d9"}, {"task": "fill-compaction-acceptance", "arm": "opus", "sha": "b44f8f05c3f8829ae04aabfe425d627dd0c0d4d9"}, {"task": "cooling-water-flush-plan", "arm": "opus", "sha": "b44f8f05c3f8829ae04aabfe425d627dd0c0d4d9"}, {"task": "lv-cable-sizing", "arm": "opus", "sha": "b44f8f05c3f8829ae04aabfe425d627dd0c0d4d9"}]
     name: ${{ matrix.arm }} / ${{ matrix.task }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
