@@ -50,7 +50,7 @@ if [[ -d "$work/entry/artifacts" ]]; then cp -a "$work/entry/artifacts" "$work/p
 if [[ -f "$work/out/results.json" ]]; then cp "$work/out/results.json" "$work/packet/"; fi
 tail -c 160000 "$work/evaluation.log" > "$work/packet/diagnostics/evaluator.log"
 if [[ -d "$work/out" ]]; then
-    find "$work/out" -type f \( -name exception.txt -o -name trial.log -o -name job.log -o -name harbor.log -o -name trajectory.json \) -print0 |
+    find "$work/out" -type f \( -name exception.txt -o -name trial.log -o -name job.log -o -name harbor.log -o -name trajectory.json -o -name paper_score.json -o -name metrics.json \) -print0 |
       while IFS= read -r -d "" item; do
         relative="${item#"$work/out/"}"
         mkdir -p "$work/packet/diagnostics/$(dirname "$relative")"
