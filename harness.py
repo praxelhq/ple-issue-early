@@ -22,6 +22,9 @@ Start with the latest applicable revision. Locate the constraint that could
 invalidate the design. Build the smallest useful issue first, then spend the
 remaining effort on the decision with the largest consequence if it is wrong.
 The working allowance is about 32,000 generated tokens or 60 model turns.
+When an archive is requested, issue the first usable files at its actual path
+with issue_zip. Replace that draft as the work improves. A script that could
+build the final package still leaves the recipient empty-handed until it runs.
 """
 
 SCHEMA = agent.tool(
@@ -29,6 +32,13 @@ SCHEMA = agent.tool(
     ["paths"], paths={"type": "array", "items": {"type": "string"}},
 )
 PROBE = Path(__file__).with_name("handoff.py").read_text()
+PACK = Path(__file__).with_name("pack.py").read_text()
+ZIP_TOOL = agent.tool(
+    "issue_zip", "Create and verify a ZIP from the files actually ready for the recipient.",
+    ["path", "members"], path={"type": "string"},
+    members={"type": "array", "items": {"type": "object", "required": ["source", "name"],
+        "properties": {"source": {"type": "string"}, "name": {"type": "string"}}}},
+)
 
 
 class HandoffAgent(agent.Agent):
@@ -36,12 +46,13 @@ class HandoffAgent(agent.Agent):
 
     def __init__(self, session):
         super().__init__(session)
-        self.tools.append(SCHEMA)
+        self.tools.extend([SCHEMA, ZIP_TOOL])
         self.paths = list(dict.fromkeys(self.path(p) for p in requested_paths(session.instruction)))
         self.registered = False
         self.generated = 0
         self.turns = 0
         self.phase = 0
+        self.closing_turns = 0
 
     async def record(self, reply):
         self.turns += 1
@@ -51,9 +62,19 @@ class HandoffAgent(agent.Agent):
             self.generated += len(reply.text + json.dumps(reply.calls)) // 4
         await super().record(reply)
 
-    def work_limit(self):
+    async def work_limit(self):
         used = max(self.generated / 32000, self.turns / 60)
         if used >= 1:
+            if self.closing_turns < 3 and self.paths:
+                problem = await self.handoff_problem()
+                if problem:
+                    self.closing_turns += 1
+                    self.messages.append({"role": "user", "content":
+                        f"{problem} You have {4-self.closing_turns} delivery turns. Use a tool now "
+                        "to issue the work you have, including a clearly marked partial package if "
+                        "necessary. Run any assembly script that is ready, or use issue_zip. "
+                        "Do not start another analysis."})
+                    return ""
             return "The working allowance is used up."
         phase = 2 if used >= 0.72 else int(used >= 0.25)
         if phase > self.phase:
@@ -63,10 +84,32 @@ class HandoffAgent(agent.Agent):
                 if phase == 1 else
                 "Use the remaining work for verification. Reopen the issued work, trace one governing value to its source, and correct material discrepancies."
             )
-            self.messages.append({"role": "user", "content": instruction})
+            problem = await self.handoff_problem() if self.paths else ""
+            self.messages.append({"role": "user", "content": instruction +
+                (" Current read-back: " + problem if problem else "")})
         return ""
 
+    def output_limit(self):
+        limit = super().output_limit()
+        return min(limit, 1800) if self.closing_turns else limit
+
     async def run_tool(self, name, args):
+        if name == "issue_zip":
+            try:
+                target = self.path(args["path"])
+                members = [{"name": m["name"], "source": self.path(m["source"])}
+                           for m in args["members"]]
+                if not 1 <= len(members) <= 128:
+                    return "Choose one to 128 individual files."
+                command = shlex.join(["python3", "-c", PACK, target, json.dumps(members)])
+                result = await self.session.exec(command, 45)
+                if result.get("exit_code") != 0:
+                    return "Archive creation failed. " + result.get("output", "")[-500:]
+                if target not in self.paths:
+                    self.paths.append(target)
+                return "Issued and reopened " + target + " with members " + result["output"][:2000]
+            except (TypeError, ValueError, KeyError, taskbridge.TaskError) as exc:
+                return f"Could not issue ZIP: {exc}"
         if name != "register_outputs":
             return await super().run_tool(name, args)
         paths = args.get("paths")

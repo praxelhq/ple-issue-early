@@ -1,4 +1,4 @@
-name: issue-early
+name: issue-and-check
 model_api: google-cloud/claude-opus-5-5
 install: bash {src}/install.sh
 serve: env PYTHONPATH=/opt/harness/deps python3 {src}/serve.py

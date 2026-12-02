@@ -825,7 +825,7 @@ class Agent:
   async def handoff_problem(self):
     return ""
 
-  def work_limit(self):
+  async def work_limit(self):
     return ""
 
   async def run(self) -> str:
@@ -857,7 +857,7 @@ class Agent:
     # head: the text of an answer cut off at the output limit
     nudges, head = 0, ""
     while True:
-      limit = self.work_limit()
+      limit = await self.work_limit()
       if limit:
         return await self.finish(limit)
       left = self.session.time_left()
